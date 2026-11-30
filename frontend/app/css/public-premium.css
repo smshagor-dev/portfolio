@@ -93,3 +93,33 @@
   .portfolio-public :is(.premium-button,.premium-project-card,.premium-research-card) { transition:none!important;transform:none!important; }
   .portfolio-public :is(.premium-project-card,.premium-research-card) img { transition:none!important;transform:none!important; }
 }
+
+/* Single-row technology marquee and full-width founder product stories. */
+.premium-hero-skills { min-width:0; }
+.premium-skills-heading { display:flex;align-items:center;justify-content:space-between;gap:12px; }
+.premium-skills-heading>p { font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9eb0c8;font-weight:600; }
+.premium-skills-toggle { font-size:11px;color:#b5e5f7;min-height:28px;padding:3px 8px;border:1px solid #35465e;border-radius:7px;cursor:pointer; }
+.premium-skills-viewport { margin-top:12px;overflow:hidden;min-width:0;max-width:100%; }
+.premium-skills-track { display:flex;gap:12px;width:max-content;min-width:calc(200% + 12px);animation:premium-skills-scroll 24s linear infinite; }
+.premium-hero-skills .premium-skills-list { margin:0;padding:0;display:flex;flex:1 0 auto;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;list-style:none; }
+.premium-hero-skills .premium-skills-list li { flex:0 0 auto;white-space:nowrap; }
+@keyframes premium-skills-scroll { to { transform:translateX(calc(-50% - 6px)); } }
+.premium-skills-viewport:hover .premium-skills-track { animation-play-state:paused; }
+.premium-hero-skills[data-paused="true"] .premium-skills-viewport,.premium-skills-viewport:focus-visible { overflow-x:auto;scrollbar-width:thin; }
+.premium-hero-skills[data-paused="true"] .premium-skills-track,.premium-skills-viewport:focus-visible .premium-skills-track { animation:none;min-width:100%; }
+.premium-hero-skills[data-paused="true"] .premium-skills-list[aria-hidden="true"],.premium-skills-viewport:focus-visible .premium-skills-list[aria-hidden="true"] { display:none; }
+.premium-founder-grid { width:100%; }
+.premium-founder-card { min-width:0; }
+.premium-founder-media { display:grid;align-items:center;background:#090e16; }
+.premium-founder-content { overflow-wrap:anywhere; }
+@media(min-width:1024px) {
+  .premium-founder-card { grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch; }
+  .premium-founder-media { border-right:1px solid #293a53; }
+  .premium-founder-media>div { width:100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .premium-skills-viewport { overflow-x:auto;scrollbar-width:thin; }
+  .premium-skills-track { animation:none;min-width:100%; }
+  .premium-skills-list[aria-hidden="true"],.premium-skills-toggle { display:none; }
+  .premium-founder-card,.premium-founder-card img { transition:none!important;transform:none!important; }
+}
