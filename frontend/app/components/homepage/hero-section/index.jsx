@@ -5,6 +5,7 @@ import { RiContactsFill } from "react-icons/ri";
 import OpenChatButton from "@/app/components/open-chat-button";
 import { buildPublicAssetUrl } from "@/lib/public-backend-url";
 import { skillsImage } from "@/utils/skill-image";
+import HeroSkillsMarquee from "./hero-skills-marquee";
 
 function normalizeHeroSkills(heroSkillsValue) {
   if (Array.isArray(heroSkillsValue)) {
@@ -68,18 +69,10 @@ export default function HeroSection({ profile }) {
           <Link href="/contact">Get in touch <span aria-hidden="true">↗</span></Link>
         </div>
         {heroSkills.length > 0 ? (
-          <div className="premium-hero-skills">
-            <p>Technologies &amp; tools</p>
-            <ul>
-              {heroSkills.map((skill, index) => {
-                const resolvedImage = skill.image || skillsImage(skill.name)?.src || "";
-                return <li key={skill.name + "-" + index}>
-                  {resolvedImage ? <Image src={resolvedImage} alt="" width={18} height={18} className="object-contain" /> : <span aria-hidden="true" className="premium-skill-fallback">{skill.name.slice(0,2)}</span>}
-                  <span>{skill.name}</span>
-                </li>;
-              })}
-            </ul>
-          </div>
+          <HeroSkillsMarquee skills={heroSkills.map((skill) => ({
+            name: skill.name,
+            image: skill.image || skillsImage(skill.name)?.src || "",
+          }))} />
         ) : null}
       </div>
       <div className="premium-hero-visual">

@@ -25,23 +25,23 @@ export default function FounderProjects({ projects = [], section }) {
             <Sparkles size={14} className="text-[#9fcfff]" /> {section?.badge || "Founder & CEO · Lead Software Engineer"}
           </span>
         </div>
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="premium-founder-grid grid grid-cols-1 gap-6">
           {projects.map((project) => (
-            <article key={project.slug} className="group flex min-w-0 flex-col overflow-hidden rounded-[1.65rem] border border-[#2b3a51] bg-[#111b2b] transition duration-300 hover:-translate-y-1 hover:border-[#79bfff] hover:shadow-[0_22px_55px_rgba(0,0,0,0.24)]">
-              <Link href={`/founder/${project.slug}`} aria-label={`Explore ${project.name} development journey`} className="block">
+            <article key={project.slug} className="premium-founder-card group grid w-full min-w-0 grid-cols-1 overflow-hidden rounded-[1.65rem] border border-[#2b3a51] bg-[#111b2b] transition duration-300 hover:-translate-y-1 hover:border-[#79bfff] hover:shadow-[0_22px_55px_rgba(0,0,0,0.24)]">
+              <Link href={`/founder/${project.slug}`} aria-label={`Explore ${project.name} development journey`} className="premium-founder-media block min-w-0">
                 <div className="relative aspect-[1.86] overflow-hidden bg-[#090e16]">
                   <Image
                     src={buildPublicAssetUrl(project.image)}
                     alt={project.imageAlt}
                     fill
-                    sizes="(max-width: 1023px) 100vw, 50vw"
+                    sizes="(max-width: 1023px) 100vw, (max-width: 1535px) 50vw, 650px"
                     className="object-contain transition duration-500 group-hover:scale-[1.015]"
                     unoptimized
                   />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0d1522] to-transparent" />
                 </div>
               </Link>
-              <div className="flex flex-1 flex-col p-5 sm:p-6">
+              <div className="premium-founder-content flex min-w-0 flex-col p-5 sm:p-6 lg:p-8">
                 <p className="text-xs uppercase tracking-[0.19em] text-[#85ceff]">{project.eyebrow}</p>
                 <Link href={`/founder/${project.slug}`} className="mt-2 w-fit transition hover:text-[#99d9ff]">
                   <h3 className="text-2xl font-semibold tracking-tight">{project.name}</h3>
