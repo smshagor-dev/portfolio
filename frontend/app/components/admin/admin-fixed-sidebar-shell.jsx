@@ -1,5 +1,7 @@
 "use client";
 
+import AdminSidebarProfile from "@/app/components/admin/admin-sidebar-profile";
+
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -128,15 +130,9 @@ export default function AdminFixedSidebarShell({ children, title = "Portfolio Ad
         </div>
       </div>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)]">
-        <aside className="hidden lg:block lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)] lg:overflow-y-auto rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(10,18,31,0.88),rgba(7,12,23,0.82))] p-5 shadow-[0_30px_90px_rgba(0,0,0,0.35)] backdrop-blur-2xl">
-          <div className="rounded-[1.6rem] border border-white/10 bg-[radial-gradient(circle_at_top,rgba(96,165,250,0.18),transparent_52%),rgba(255,255,255,0.03)] p-5">
-            <p className="text-xs uppercase tracking-[0.32em] text-[#8fdcff]">Control Center</p>
-            <h1 className="mt-3 text-2xl font-semibold text-white">{title}</h1>
-            {description ? (
-              <p className="mt-2 text-sm leading-6 text-[#9fb1c7]">{description}</p>
-            ) : null}
-          </div>
+      <div className="admin-reference-shell grid items-start gap-5 lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)]">
+        <aside aria-label="Admin navigation" className="admin-reference-sidebar hidden lg:block lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)] lg:overflow-y-auto rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(10,18,31,0.88),rgba(7,12,23,0.82))] p-5 shadow-[0_30px_90px_rgba(0,0,0,0.35)] backdrop-blur-2xl">
+          <AdminSidebarProfile admin={admin} />
 
           <div className="mt-6 grid gap-2">
             {adminTabs.map((tab) => {
@@ -149,6 +145,7 @@ export default function AdminFixedSidebarShell({ children, title = "Portfolio Ad
               return (
                 <Link
                   key={tab.id}
+                  aria-current={isActive ? "page" : undefined}
                   href={tab.href}
                   className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition duration-300 ${
                     isActive

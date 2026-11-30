@@ -1,5 +1,7 @@
 "use client";
 
+import AdminSidebarProfile from "@/app/components/admin/admin-sidebar-profile";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -374,15 +376,9 @@ export default function AdminAiSettingsPage() {
 
   return (
     <div suppressHydrationWarning className="w-full">
-      <div className="grid w-full gap-5 2xl:grid-cols-[350px_minmax(0,1fr)]">
-        <aside className="rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(10,18,31,0.88),rgba(7,12,23,0.82))] p-5 shadow-[0_30px_90px_rgba(0,0,0,0.35)] backdrop-blur-2xl 2xl:sticky 2xl:top-6 2xl:h-[calc(100vh-3rem)] 2xl:overflow-y-auto">
-          <div className="rounded-[1.6rem] border border-white/10 bg-[radial-gradient(circle_at_top,rgba(96,165,250,0.18),transparent_52%),rgba(255,255,255,0.03)] p-5">
-            <p className="text-xs uppercase tracking-[0.32em] text-[#8fdcff]">Control Center</p>
-            <h1 className="mt-3 text-2xl font-semibold text-white">Portfolio Admin</h1>
-            <p className="mt-2 text-sm leading-6 text-[#9fb1c7]">
-              A focused workspace for your portfolio content, analytics, and site settings.
-            </p>
-          </div>
+      <div className="admin-reference-shell grid w-full gap-5 2xl:grid-cols-[350px_minmax(0,1fr)]">
+        <aside aria-label="Admin navigation" className="admin-reference-sidebar rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(10,18,31,0.88),rgba(7,12,23,0.82))] p-5 shadow-[0_30px_90px_rgba(0,0,0,0.35)] backdrop-blur-2xl 2xl:sticky 2xl:top-6 2xl:h-[calc(100vh-3rem)] 2xl:overflow-y-auto">
+          <AdminSidebarProfile admin={admin} />
 
           <div className="mt-6 grid gap-2 sm:grid-cols-2 2xl:grid-cols-1">
             {adminTabs.map((tab) => {
@@ -392,6 +388,7 @@ export default function AdminAiSettingsPage() {
               return (
                 <Link
                   key={tab.id}
+                  aria-current={isActive ? "page" : undefined}
                   href={tab.href}
                   className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition duration-300 ${
                     isActive

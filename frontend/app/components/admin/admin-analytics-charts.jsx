@@ -41,9 +41,9 @@ function ChartPanel({ title, description, children, featured = false }) {
   );
 }
 
-export default function AdminAnalyticsCharts({ growth = [], weekly = [] }) {
+export default function AdminAnalyticsCharts({ growth = [], weekly = [], metrics = null }) {
   return (
-    <div className="admin-bento-charts">
+    <div className={`admin-bento-charts${metrics ? " admin-reference-bento" : ""}`}>
       <ChartPanel
         featured
         title="User Growth"
@@ -90,6 +90,7 @@ export default function AdminAnalyticsCharts({ growth = [], weekly = [] }) {
           </div>
         </div>
       </ChartPanel>
+      {metrics}
 
       <ChartPanel
         title="Weekly Users"

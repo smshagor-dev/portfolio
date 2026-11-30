@@ -1,5 +1,7 @@
 "use client";
 
+import AdminSidebarProfile from "@/app/components/admin/admin-sidebar-profile";
+
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -3310,6 +3312,23 @@ export function AdminSectionPage({ section = "dashboard" }) {
   ];
   const activeTabMeta = tabs.find((tab) => tab.id === activeTab);
 
+  const dashboardMetrics = (
+    <section className="admin-reference-metrics" aria-label="Portfolio metrics">
+      {dashboardTopCards.map((item, index) => {
+        const Icon = item.icon;
+        const content = <>
+          <span className="admin-metric-icon"><Icon size={18} aria-hidden="true" /></span>
+          <span className="admin-metric-label">{item.label}</span>
+          <strong className="admin-metric-value">{item.value}</strong>
+          <span className="admin-metric-note">{["Current activity", "Today", "All tickets", "New tickets"][index]}</span>
+        </>;
+        const className = "admin-metric-card" + (index === 0 ? " admin-metric-feature" : "");
+        return item.href ? <Link key={item.label} href={item.href} className={className}>{content}</Link> : <div key={item.label} className={className}>{content}</div>;
+      })}
+    </section>
+  );
+
+
   return (
     <div suppressHydrationWarning className="w-full min-w-0">
       <div className="mb-4 space-y-3 sm:hidden">
@@ -3366,15 +3385,9 @@ export function AdminSectionPage({ section = "dashboard" }) {
         </div>
       </div>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)] 2xl:grid-cols-[350px_minmax(0,1fr)]">
-        <aside className="hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(10,18,31,0.88),rgba(7,12,23,0.82))] p-5 shadow-[0_30px_90px_rgba(0,0,0,0.35)] backdrop-blur-2xl sm:block lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)] lg:overflow-y-auto 2xl:top-6 2xl:h-[calc(100vh-3rem)]">
-          <div className="rounded-[1.6rem] border border-white/10 bg-[radial-gradient(circle_at_top,rgba(96,165,250,0.18),transparent_52%),rgba(255,255,255,0.03)] p-5">
-            <p className="text-xs uppercase tracking-[0.32em] text-[#8fdcff]">Control Center</p>
-            <h1 className="mt-3 text-2xl font-semibold text-white">Portfolio Admin</h1>
-            <p className="mt-2 text-sm leading-6 text-[#9fb1c7]">
-              A focused workspace for your portfolio content, analytics, and site settings.
-            </p>
-          </div>
+      <div className="admin-reference-shell grid items-start gap-5 lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)] 2xl:grid-cols-[350px_minmax(0,1fr)]">
+        <aside aria-label="Admin navigation" className="admin-reference-sidebar hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(10,18,31,0.88),rgba(7,12,23,0.82))] p-5 shadow-[0_30px_90px_rgba(0,0,0,0.35)] backdrop-blur-2xl sm:block lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)] lg:overflow-y-auto 2xl:top-6 2xl:h-[calc(100vh-3rem)]">
+          <AdminSidebarProfile admin={admin} />
 
           <div className="mt-6 grid gap-2 sm:grid-cols-2 2xl:grid-cols-1">
             {tabs.map((tab) => {
@@ -3384,6 +3397,7 @@ export function AdminSectionPage({ section = "dashboard" }) {
               return (
                 <Link
                   key={tab.id}
+                  aria-current={isActive ? "page" : undefined}
                   href={tab.href}
                   className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition duration-300 ${
                     isActive
@@ -3424,7 +3438,7 @@ export function AdminSectionPage({ section = "dashboard" }) {
                   {activeTabMeta?.label || "Dashboard"}
                 </h2>
                 <p className="mt-2 max-w-2xl text-sm text-[#9fb1c7]">
-                  Stay on top of new contact messages, live replies, and ongoing conversations from one place.
+                  {activeTab === "dashboard" ? "Monitor traffic, messages and portfolio activity." : `Manage ${activeTabMeta?.label || "portfolio content"} in your workspace.`}
                 </p>
               </div>
               <div className="flex items-center justify-end gap-3 md:pl-4">
@@ -3502,36 +3516,8 @@ export function AdminSectionPage({ section = "dashboard" }) {
 
           {activeTab === "dashboard" && (
             <div className="space-y-6">
-              <section className="grid gap-4 xl:grid-cols-4">
-                {dashboardTopCards.map((item) => {
-                  const Icon = item.icon;
-                  const content = (
-                    <div
-                      className={`rounded-[1.6rem] border border-white/10 bg-[linear-gradient(180deg,rgba(10,18,31,0.9),rgba(9,15,26,0.85))] p-4 shadow-[0_20px_60px_rgba(0,0,0,0.24)] backdrop-blur-xl transition sm:p-5 ${
-                        item.href ? "hover:-translate-y-0.5 hover:border-[#4dc4ff]/35 hover:bg-white/[0.05]" : ""
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <div>
-                          <p className="text-xs uppercase tracking-[0.24em] text-[#8ea7c2]">{item.label}</p>
-                          <p className="mt-3 text-2xl font-semibold text-white sm:text-3xl">{item.value}</p>
-                        </div>
-                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#132339] text-[#7fdcff]">
-                          <Icon size={18} />
-                        </span>
-                      </div>
-                    </div>
-                  );
+              {isAnalyticsLoading && dashboardMetrics}
 
-                  return item.href ? (
-                    <Link key={item.label} href={item.href}>
-                      {content}
-                    </Link>
-                  ) : (
-                    <div key={item.label}>{content}</div>
-                  );
-                })}
-              </section>
 
               <section className="grid gap-5">
                 <div className="min-w-0 overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(10,18,31,0.9),rgba(9,15,26,0.85))] p-4 shadow-[0_24px_70px_rgba(0,0,0,0.32)] backdrop-blur-xl sm:p-6">
@@ -3562,7 +3548,7 @@ export function AdminSectionPage({ section = "dashboard" }) {
                         ))}
                       </div>
                     ) : (
-                      <AdminAnalyticsCharts growth={analytics.growth} weekly={analytics.weekly} />
+                      <AdminAnalyticsCharts growth={analytics.growth} weekly={analytics.weekly} metrics={dashboardMetrics} />
                     )}
                   </div>
 

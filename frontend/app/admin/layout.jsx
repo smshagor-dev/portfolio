@@ -2,6 +2,7 @@ import Link from "next/link";
 import "ckeditor5/ckeditor5.css";
 import "./admin-bento.css";
 import AdminThemeControl from "@/app/components/admin/admin-theme-control";
+import AdminTimezoneClock from "@/app/components/admin/admin-timezone-clock";
 
 export default function AdminLayout({ children }) {
   return (
@@ -13,8 +14,8 @@ export default function AdminLayout({ children }) {
         </Link>
         <div className="admin-topbar-actions">
           <AdminThemeControl />
-          <Link href="/admin/linkedin-posts" className="admin-topbar-link">LinkedIn Posts</Link>
-          <Link href="/" className="admin-topbar-link">View site</Link>
+          <AdminTimezoneClock />
+          <Link href="/" className="admin-topbar-link admin-topbar-primary">View site <span aria-hidden="true">↗</span></Link>
         </div>
       </header>
       {children}
