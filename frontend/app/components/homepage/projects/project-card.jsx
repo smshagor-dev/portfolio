@@ -8,7 +8,7 @@ import { buildPublicAssetUrl } from "@/lib/public-backend-url";
 import { buildPublicApiUrl } from "@/lib/public-backend-url";
 import { getSolidBlurDataUrl } from "@/lib/image-placeholder";
 
-export default function ProjectCard({ project, priority = false }) {
+export default function ProjectCard({ project, priority = false, featured = false }) {
   const cardRef = useRef(null);
   const tools = Array.isArray(project?.tools) ? project.tools.filter(Boolean).slice(0, 3) : [];
 
@@ -19,7 +19,10 @@ export default function ProjectCard({ project, priority = false }) {
     }
 
     const sessionKey = `project-impression:${project.slug}`;
-    if (window.sessionStorage.getItem(sessionKey)) {
+    try {
+      if (window.sessionStorage.getItem(sessionKey)) return;
+    } catch { /* impressions can still be counted if storage is unavailable */ }
+    if (typeof IntersectionObserver === "undefined") {
       return;
     }
 
@@ -30,7 +33,7 @@ export default function ProjectCard({ project, priority = false }) {
           return;
         }
 
-        window.sessionStorage.setItem(sessionKey, "1");
+        try { window.sessionStorage.setItem(sessionKey, "1"); } catch { /* optional deduplication */ }
         fetch(buildPublicApiUrl(`/api/site/projects/${encodeURIComponent(project.slug)}/impression`), {
           method: "POST",
           headers: {
@@ -51,15 +54,15 @@ export default function ProjectCard({ project, priority = false }) {
   return (
     <article
       ref={cardRef}
-      className="group relative overflow-hidden rounded-[1.5rem] border border-[#24344d] bg-[linear-gradient(180deg,rgba(17,29,46,0.98),rgba(9,17,29,0.98))] shadow-[0_20px_50px_rgba(0,0,0,0.22)] transition duration-300 hover:-translate-y-1 hover:border-[#4d7298]"
+      className={`premium-project-card group relative flex flex-col overflow-hidden ${featured ? "premium-project-featured" : ""}`}
     >
       <Link
         href={project?.slug ? `/project/${project.slug}` : "/portfolio"}
         aria-label={project?.name ? `View project ${project.name}` : "View project"}
-        className="absolute inset-0 z-10"
+        className="premium-project-hit absolute inset-0 z-10"
       />
 
-      <div className="relative h-40 overflow-hidden border-b border-[#213148] bg-[radial-gradient(circle_at_top,rgba(111,212,255,0.18),transparent_45%),#0c1523]">
+      <div className="premium-project-image relative overflow-hidden border-b border-[#213148] bg-[radial-gradient(circle_at_top,rgba(111,212,255,0.18),transparent_45%),#0c1523]">
         {project?.image ? (
           <Image
             src={buildPublicAssetUrl(project.image)}
@@ -68,7 +71,7 @@ export default function ProjectCard({ project, priority = false }) {
             placeholder="blur"
             blurDataURL={getSolidBlurDataUrl("#10233a")}
             className="object-cover transition duration-500 group-hover:scale-105 group-hover:opacity-90"
-            sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
+            sizes={featured ? "(max-width: 767px) 100vw, 65vw" : "(max-width: 767px) 100vw, 50vw"}
             priority={priority}
           />
         ) : (
@@ -90,27 +93,27 @@ export default function ProjectCard({ project, priority = false }) {
         </div>
       </div>
 
-      <div className="relative flex flex-1 flex-col p-4">
+      <div className="relative flex flex-1 flex-col gap-1 p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-[#88a0b9]">
           <span>{project?.views || 0} views</span>
           <span className="h-1 w-1 rounded-full bg-[#47627e]" />
           <span>{project?.impressionCount || 0} impressions</span>
         </div>
 
-        <div className="mt-3 rounded-[1.1rem] border border-[#22344f] bg-[#0d1728] px-4 py-3">
+        <div className="mt-3">
           <h3 className="overflow-hidden text-lg font-semibold leading-6 text-white transition group-hover:text-[#9de2ff] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2]">
             {project?.name || "Project title"}
           </h3>
         </div>
 
-        <div className="mt-3 rounded-[1.1rem] border border-[#1f3048] bg-[#0b1422] px-4 py-3">
+        <div className="mt-3">
           <p className="h-[4.5rem] overflow-hidden text-sm leading-6 text-[#becddd] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3]">
             {project?.description || "Project summary goes here."}
           </p>
         </div>
 
         {tools.length ? (
-          <div className="mt-3 rounded-[1.1rem] border border-[#1f3048] bg-[#0b1422] px-4 py-3">
+          <div className="mt-3">
             <div className="flex flex-wrap gap-2">
             {tools.map((tool, index) => (
               <span
@@ -124,7 +127,7 @@ export default function ProjectCard({ project, priority = false }) {
           </div>
         ) : null}
 
-        <div className="relative z-20 mt-4 border-t border-[#1f2d41] pt-3">
+        <div className="mt-auto border-t border-[#26354b] pt-4 premium-project-cta">
           <div className="flex items-center justify-between gap-3">
             <span className="text-sm font-medium text-[#93d8ff]">View case study</span>
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#35506f] bg-[#11253a] text-[#bfe9ff] transition group-hover:border-[#72d5ff] group-hover:text-white">

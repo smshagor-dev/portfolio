@@ -4,7 +4,6 @@ import Blog from "./components/homepage/blog";
 import FaqSection from "./components/homepage/faq";
 import HomeClientSections from "./components/homepage/home-client-sections";
 import LinkedInProfileSection from "./components/homepage/linkedin-profile";
-import ResearchSection from "./components/homepage/research";
 import Skills from "./components/homepage/skills";
 import { getHomePageData, getResearchPublications } from "@/lib/api";
 import { getManagedFounderCatalog } from "@/lib/managed-founder-projects";
@@ -103,6 +102,7 @@ export default async function Home() {
         projects={projects}
         founderProjects={founderCatalog.projects}
         founderSection={founderCatalog.section}
+        publications={latestResearchPublications}
       />
       <AdCodeSlot code={betweenSectionsAdCode} className="mt-8" />
       <Skills skills={skills} />
@@ -117,7 +117,6 @@ export default async function Home() {
       <AdCodeSlot code={betweenSectionsAdCode} className="mt-8" />
       <Blog articles={articles} />
       <AdCodeSlot code={betweenSectionsAdCode} className="mt-8" />
-      <ResearchSection publications={latestResearchPublications} />
       <LinkedInProfileSection />
       <AdCodeSlot code={betweenSectionsAdCode} className="mt-8" />
       <ContactSection profile={profile} settings={siteSettings} emergencyContacts={emergencyContacts} />

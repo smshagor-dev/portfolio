@@ -14,6 +14,7 @@ import ToastProvider from "./components/toast-provider";
 import SiteAnalyticsTracker from "./components/site-analytics-tracker";
 import "./css/card.scss";
 import "./css/globals.scss";
+import "./css/public-premium.css";
 
 const sansFont = Geist({
   subsets: ["latin"],

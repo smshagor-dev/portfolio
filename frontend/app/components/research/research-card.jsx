@@ -23,7 +23,7 @@ export default function ResearchCard({ publication, compact = false, priority = 
   const imageHeight = compact ? "h-36" : "h-52";
 
   return (
-    <article className={`group flex h-full flex-col overflow-hidden border border-[#24364f] bg-[linear-gradient(180deg,rgba(16,28,46,0.98),rgba(8,16,28,0.99))] shadow-[0_22px_60px_rgba(0,0,0,0.22)] transition duration-300 hover:-translate-y-1 hover:border-[#456b91] ${compact ? "rounded-[1.4rem]" : "rounded-[1.75rem]"}`}>
+    <article className={`premium-research-card group flex h-full flex-col overflow-hidden border border-[#24364f] bg-[linear-gradient(180deg,rgba(16,28,46,0.98),rgba(8,16,28,0.99))] shadow-[0_22px_60px_rgba(0,0,0,0.22)] transition duration-300 hover:-translate-y-1 hover:border-[#456b91] ${compact ? "rounded-[1.4rem]" : "rounded-[1.75rem]"}`}>
       <Link href={`/research/${publication.slug}`} className={`relative block overflow-hidden border-b border-[#1f3047] bg-[#0b1524] ${imageHeight}`}>
         {hasThumbnail ? (
           <Image
@@ -33,7 +33,7 @@ export default function ResearchCard({ publication, compact = false, priority = 
             placeholder="blur"
             blurDataURL={getSolidBlurDataUrl("#10233a")}
             className="object-cover opacity-90 transition duration-500 group-hover:scale-[1.035] group-hover:opacity-100"
-            sizes={compact ? "(max-width: 1279px) 100vw, 360px" : "(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"}
+            sizes={compact ? "(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw" : "(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"}
             priority={priority}
           />
         ) : (
@@ -66,7 +66,7 @@ export default function ResearchCard({ publication, compact = false, priority = 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-medium uppercase tracking-[0.17em] text-[#7891aa]">
           <span>{formatResearchDate(publication.publishedDate, { compact: true })}</span>
           <span className="h-1 w-1 rounded-full bg-[#44627e]" />
-          <span className="min-w-0 truncate">{publication.publisherName}</span>
+          <span className="min-w-0 break-words">{publication.publisherName}</span>
         </div>
 
         <Link href={`/research/${publication.slug}`} className="mt-3 block min-w-0">
@@ -81,7 +81,7 @@ export default function ResearchCard({ publication, compact = false, priority = 
           </p>
         </div>
 
-        {!compact ? (
+        {publication.doi ? (
           <div className="mt-4 min-w-0">
             <DoiLabel doi={publication.doi} />
           </div>

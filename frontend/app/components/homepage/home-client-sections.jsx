@@ -5,6 +5,7 @@ import HowIWorkSection from "./how-i-work";
 import PricingSection from "./pricing";
 import Projects from "./projects";
 import FounderProjects from "./founder-projects";
+import ResearchSection from "./research";
 
 export default function HomeClientSections({
   profile,
@@ -15,16 +16,18 @@ export default function HomeClientSections({
   projects,
   founderProjects,
   founderSection,
+  publications,
 }) {
   return (
     <>
       <HeroSection profile={profile} />
       <StatsCounterSection counters={statsCounters} />
+      <Projects projects={projects} />
+      <ResearchSection publications={publications} />
+      <FounderProjects projects={founderProjects} section={founderSection} />
       <ServicesSection serviceSection={serviceSection} services={services} />
       <HowIWorkSection />
       <PricingSection pricings={pricings} />
-      <Projects projects={projects} />
-      <FounderProjects projects={founderProjects} section={founderSection} />
     </>
   );
 }

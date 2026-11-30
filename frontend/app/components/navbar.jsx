@@ -9,9 +9,9 @@ import { getSocialIconOption } from "@/utils/social-icons";
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "Service", href: "/service" },
+  { label: "Services", href: "/service" },
   { label: "Research", href: "/research" },
-  { label: "Project", href: "/portfolio" },
+  { label: "Projects", href: "/portfolio" },
   { label: "Pricing", href: "/pricing" },
   { label: "Articles", href: "/artical" },
   { label: "Contact", href: "/contact" },
@@ -137,6 +137,7 @@ function Navbar({ profile, settings, emergencyContacts = [] }) {
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      aria-current={isActive ? "page" : undefined}
                       className={`whitespace-nowrap rounded-full px-2 py-2 text-[0.88rem] transition 2xl:px-3 2xl:text-[1rem] ${
                         isActive
                           ? "bg-[linear-gradient(180deg,#31374d,#2a3042)] text-[#fff8ef] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_0_1px_rgba(255,255,255,0.03)]"
@@ -218,6 +219,8 @@ function Navbar({ profile, settings, emergencyContacts = [] }) {
         </div>
       </nav>
       <div
+        inert={!isStickyVisible}
+        aria-hidden={!isStickyVisible}
         className={`fixed inset-x-0 top-0 z-[110] mx-auto w-full px-6 pt-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] ${
           isStickyVisible
             ? "pointer-events-auto translate-y-0 opacity-100"
@@ -233,6 +236,7 @@ function Navbar({ profile, settings, emergencyContacts = [] }) {
       <div
         className={`fixed inset-0 z-[120] transition ${isDrawerOpen ? "pointer-events-auto" : "pointer-events-none"}`}
         aria-hidden={!isDrawerOpen}
+        inert={!isDrawerOpen}
       >
         <div
           onClick={() => setIsDrawerOpen(false)}
@@ -276,6 +280,7 @@ function Navbar({ profile, settings, emergencyContacts = [] }) {
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-current={isActive ? "page" : undefined}
                     onClick={() => setIsDrawerOpen(false)}
                     className={`group flex items-center justify-between rounded-[20px] border px-4 py-4 transition ${
                       isActive
