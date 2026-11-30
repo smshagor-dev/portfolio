@@ -50,8 +50,15 @@ export default function LayoutShell({
   }
 
   return (
-    <>
-      <main className="relative mx-auto min-h-screen w-full px-6 text-white sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem]">
+    <div className="portfolio-public">
+      <div className="portfolio-ambient" aria-hidden="true">
+        <span className="portfolio-ambient-orb portfolio-ambient-orb-one" />
+        <span className="portfolio-ambient-orb portfolio-ambient-orb-two" />
+        <span className="portfolio-ambient-orb portfolio-ambient-orb-three" />
+        <span className="portfolio-ambient-grid" />
+      </div>
+      <a className="portfolio-skip-link" href="#portfolio-main">Skip to content</a>
+      <main id="portfolio-main" className="portfolio-public-main relative mx-auto min-h-screen w-full text-white">
         {navbar}
         <AdCodeSlot
           code={pageTopAdCode}
@@ -67,6 +74,6 @@ export default function LayoutShell({
         {scrollToTop}
       </main>
       {footer}
-    </>
+    </div>
   );
 }
